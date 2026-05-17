@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machiavel : Le Paradoxe de la Liberté</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #1a1a1d;
+            --card-bg: #26262b;
+            --gold: #c5a059;
+            --red: #952e2e;
+            --text: #e0e0e0;
+            --muted: #888;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #2d2d35 0%, #0f0f10 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            height: 85vh;
+            background: var(--card-bg);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #444;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* CONTENT */
+        .slide {
+            flex: 1;
+            padding: 40px;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .slide-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 700px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        /* INTERACTIVE ELEMENTS */
+        .choices {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card-choice {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 8px;
+            width: 280px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-choice:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            background: rgba(197, 160, 89, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* FEEDBACK BOX */
+        .feedback {
+            margin-top: 30px;
+            background: rgba(0,0,0,0.3);
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            text-align: left;
+            max-width: 800px;
+            display: none;
+        }
+
+        .feedback.visible {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .machiavelli-face {
+            float: right;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e2/Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg');
+            background-size: cover;
+            border: 2px solid var(--gold);
+            margin-left: 20px;
+        }
+
+        /* NAVIGATION */
+        .nav-btn {
+            margin-top: 40px;
+            padding: 12px 30px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            display: none; /* Hidden until interaction */
+        }
+        
+        .nav-btn:hover {
+            background: #e0b866;
+        }
+
+        /* LEVELS BADGES */
+        .level-badge {
+            background: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>POL 2508 : Machiavel</h1>
+        <div class="progress-dots">
+            <div class="dot active" id="dot-0"></div>
+            <div class="dot" id="dot-1"></div>
+            <div class="dot" id="dot-2"></div>
+            <div class="dot" id="dot-3"></div>
+            <div class="dot" id="dot-4"></div>
+        </div>
+    </header>
+
+    <!-- SLIDE 0: INTRO -->
+    <div class="slide active" id="slide-0">
+        <div class="slide-title">Le Paradoxe de la Liberté</div>
+        <div class="slide-text">
+            On associe souvent Machiavel à la tyrannie et à la manipulation.<br>
+            Pourtant, son objectif ultime est la <strong>LIBERTÉ</strong>.<br><br>
+            Mais de quelle liberté parle-t-on ?
+        </div>
+        <div class="choices">
+            <div class="card-choice" onclick="goToSlide(1)">
+                <div class="card-icon"><i class="fas fa-search"></i></div>
+                <div class="card-title">Penser avec Machaivel</div>
+                <div class="card-desc">Découvrir les 3 niveaux de liberté cachés dans <em>Le Prince</em>.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 1: METAPHYSICAL -->
+    <div class="slide" id="slide-1">
+        <div class="level-badge">Niveau 1 : Liberté Métaphysique</div>
+        <div class="slide-title">L'Homme face au Destin</div>
+        <div class="slide-text">
+            Chapitre XXV. Une inondation dévastatrice menace votre ville.<br>
+            C'est la <strong>Fortune</strong> (le hasard, le destin).<br>
+            Êtes-vous libre face à cette catastrophe ?
+        </div>
+        
+        <div class="choices">
+            <div class="card-choice" onclick="showFeedback(1, 'fatal')">
+                <div class="card-icon"><i class="fas fa-pray"></i></div>
+                <div class="card-title">Le Fatalisme</div>
+                <div class="card-desc">"C'est la volonté de Dieu. On ne peut rien faire contre le destin."</div>
+            </div>
+            <div class="card-choice" onclick="showFeedback(1, 'virtu')">
+                <div class="card-icon"><i class="fas fa-hammer"></i></div>
+                <div class="card-title">L'Action (Virtù)</div>
+                <div class="card-desc">"J'aurais dû construire des digues quand il faisait beau."</div>
+            </div>
+        </div>
+
+        <div class="feedback" id="feed-1">
+            <div class="machiavelli-face"></div>
+            <h3 id="feed-title-1">Titre</h3>
+            <p id="feed-text-1">Texte</p>
+        </div>
+        <button class="nav-btn" id="btn-1" onclick="goToSlide(2)">Niveau Suivant</button>
+    </div>
+
+    <!-- SLIDE 2: POLITICAL -->
+    <div class="slide" id="slide-2">
+        <div class="level-badge">Niveau 2 : Liberté Politique</div>
+        <div class="slide-title">L'Indépendance Nationale</div>
+        <div class="slide-text">
+            Chapitre XXVI. L'Italie de 1513 est envahie par les "Barbares" (Français, Espagnols).<br>
+            Le pays est humilié et divisé.<br>
+            Quelle est la condition <em>sine qua non</em> pour être libre ?
+        </div>
+
+        <div class="choices">
+            <div class="card-choice" onclick="showFeedback(2, 'democ')">
+                <div class="card-icon"><i class="fas fa-comments"></i></div>
+                <div class="card-title">Le Débat</div>
+                <div class="card-desc">Discuter démocratiquement pour trouver un consensus.</div>
+            </div>
+            <div class="card-choice" onclick="showFeedback(2, 'prince')">
+                <div class="card-icon"><i class="fas fa-fist-raised"></i></div>
+                <div class="card-title">Le Libérateur</div>
+                <div class="card-desc">Un Prince fort qui chasse l'étranger par la force.</div>
+            </div>
+        </div>
+
+        <div class="feedback" id="feed-2">
+            <div class="machiavelli-face"></div>
+            <h3 id="feed-title-2"></h3>
+            <p id="feed-text-2"></p>
+        </div>
+        <button class="nav-btn" id="btn-2" onclick="goToSlide(3)">Niveau Suivant</button>
+    </div>
+
+    <!-- SLIDE 3: CIVIL -->
+    <div class="slide" id="slide-3">
+        <div class="level-badge">Niveau 3 : Liberté Civile</div>
+        <div class="slide-title">La Sécurité du Peuple</div>
+        <div class="slide-text">
+            Chapitre IX. Dans la cité, il y a deux "humeurs" (désirs) opposées.<br>
+            Les <strong>Grands</strong> (Nobles) veulent opprimer.<br>
+            Le <strong>Peuple</strong> veut ne pas être opprimé.<br>
+            Que doit faire le Prince pour garantir la "liberté" ?
+        </div>
+
+        <div class="choices">
+            <div class="card-choice" onclick="showFeedback(3, 'nobles')">
+                <div class="card-icon"><i class="fas fa-crown"></i></div>
+                <div class="card-title">Soutenir les Nobles</div>
+                <div class="card-desc">Leur donner des privilèges pour qu'ils vous soutiennent.</div>
+            </div>
+            <div class="card-choice" onclick="showFeedback(3, 'people')">
+                <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="card-title">Protéger le Peuple</div>
+                <div class="card-desc">Mater l'arrogance des Nobles pour sécuriser le peuple.</div>
+            </div>
+        </div>
+
+        <div class="feedback" id="feed-3">
+            <div class="machiavelli-face"></div>
+            <h3 id="feed-title-3"></h3>
+            <p id="feed-text-3"></p>
+        </div>
+        <button class="nav-btn" id="btn-3" onclick="goToSlide(4)">Synthèse</button>
+    </div>
+
+    <!-- SLIDE 4: SYNTHESIS -->
+    <div class="slide" id="slide-4">
+        <div class="slide-title">Ce qu'il faut retenir</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%;">
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px;">
+                <div style="color: var(--gold); font-size: 2rem; margin-bottom: 10px;"><i class="fas fa-brain"></i></div>
+                <h3 style="color:white;">1. Agir (Agency)</h3>
+                <p style="font-size: 0.9rem; color: #aaa;">
+                    La liberté n'est pas subie. C'est la <strong>Virtù</strong> qui construit des digues contre la Fortune. 50% dépend de nous.
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px;">
+                <div style="color: var(--gold); font-size: 2rem; margin-bottom: 10px;"><i class="fas fa-flag"></i></div>
+                <h3 style="color:white;">2. Indépendance</h3>
+                <p style="font-size: 0.9rem; color: #aaa;">
+                    On ne peut pas être libre si l'État est esclave. Le Prince autoritaire est un moyen nécessaire pour libérer la nation.
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px;">
+                <div style="color: var(--gold); font-size: 2rem; margin-bottom: 10px;"><i class="fas fa-lock"></i></div>
+                <h3 style="color:white;">3. Sécurité</h3>
+                <p style="font-size: 0.9rem; color: #aaa;">
+                    Pour le peuple, la liberté = <strong>Sécurité</strong> (ne pas être opprimé par les Grands). Le Prince garantit cette non-domination.
+                </p>
+            </div>
+
+        </div>
+        <button class="nav-btn" style="display:block; margin-top: 30px;" onclick="location.reload()">Revoir la présentation</button>
+    </div>
+
+</div>
+
+<script>
+    function goToSlide(n) {
+        // Update dots
+        document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+        document.getElementById(`dot-${n}`).classList.add('active');
+
+        // Update slides
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById(`slide-${n}`).classList.add('active');
+    }
+
+    function showFeedback(slideNum, choice) {
+        const feedBox = document.getElementById(`feed-${slideNum}`);
+        const title = document.getElementById(`feed-title-${slideNum}`);
+        const text = document.getElementById(`feed-text-${slideNum}`);
+        const btn = document.getElementById(`btn-${slideNum}`);
+
+        if (slideNum === 1) {
+            if (choice === 'fatal') {
+                title.innerText = "L'Esclave";
+                title.style.color = "var(--red)";
+                text.innerText = "Non. Pour Machiavel, le fatalisme est une erreur. Dieu ne veut pas tout faire pour ne pas nous ôter le libre arbitre. Être libre, c'est agir.";
+            } else {
+                title.innerText = "L'Homme Libre";
+                title.style.color = "var(--gold)";
+                text.innerHTML = "Exactement. <strong>L'image du Fleuve</strong> (Chap. XXV) est la clé : la liberté consiste à préparer des digues quand le temps est calme. La liberté est prévoyance et action.";
+            }
+        } else if (slideNum === 2) {
+            if (choice === 'democ') {
+                title.innerText = "L'Échec";
+                title.style.color = "var(--red)";
+                text.innerText = "Trop faible. Dans l'urgence de l'invasion, la discussion mène à la ruine. Machiavel appelle un 'Rédempteur' armé.";
+            } else {
+                title.innerText = "La Libération";
+                title.style.color = "var(--gold)";
+                text.innerText = "Oui. Le Prince peut sembler tyrannique, mais il est l'instrument de la liberté collective. Il faut une main de fer pour chasser les barbares et rendre sa fierté à l'Italie.";
+            }
+        } else if (slideNum === 3) {
+            if (choice === 'nobles') {
+                title.innerText = "L'Oppression";
+                title.style.color = "var(--red)";
+                text.innerText = "Erreur. Les nobles veulent dominer. Si vous les aidez, vous devenez complice de l'esclavage du peuple. Et les nobles finiront par vous renverser.";
+            } else {
+                title.innerText = "La Sécurité Civile";
+                title.style.color = "var(--gold)";
+                text.innerText = "C'est la définition machiavélienne de la liberté civile : la Non-Oppression. Le Prince protège le peuple contre l'appétit des Grands. Le peuple est libre s'il peut vivre en sécurité.";
+            }
+        }
+
+        feedBox.classList.add('visible');
+        btn.style.display = 'inline-block';
+    }
+</script>
+
+</body>
+</html>
